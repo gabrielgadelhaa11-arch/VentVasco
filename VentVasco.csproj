@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>VentVasco</AssemblyName>
     <RootNamespace>VentVasco</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <!-- Opcional: pasta do teu Among Us. Se existir BepInEx/plugins nela,
          a DLL e copiada pra la depois do build.
          Ex.: dotnet build -p:AmongUs="C:\Program Files (x86)\Steam\steamapps\common\Among Us" -->
@@ -16,7 +16,11 @@
   <ItemGroup>
     <!-- Libs do jogo, versao 2026.9.29 (vem do feed do BepInEx, ver nuget.config) -->
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
-    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" PrivateAssets="all" ExcludeAssets="runtime" />
+    <!-- Esse pacote e o que gera/liga as referencias das classes do jogo (PlayerControl, Vent...).
+         Sem ele o compilador nao acha nenhum tipo do jogo (erro CS0246). -->
+    <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime" />
+    <!-- Versao fixa (a "be.*" pegava a be.793 e dava o warning NU1603 do Cpp2IL) -->
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" PrivateAssets="all" ExcludeAssets="runtime;native" />
   </ItemGroup>
 
   <Target Name="CopiarPlugin" AfterTargets="Build" Condition="'$(AmongUs)' != '' And Exists('$(AmongUs)\BepInEx\plugins')">
