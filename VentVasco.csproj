@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>VentVasco</AssemblyName>
+    <RootNamespace>VentVasco</RootNamespace>
+    <Version>1.0.0</Version>
+    <!-- Opcional: pasta do teu Among Us. Se existir BepInEx/plugins nela,
+         a DLL e copiada pra la depois do build.
+         Ex.: dotnet build -p:AmongUs="C:\Program Files (x86)\Steam\steamapps\common\Among Us" -->
+    <AmongUs Condition="'$(AmongUs)' == ''"></AmongUs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Libs do jogo, versao 2026.9.29 (vem do feed do BepInEx, ver nuget.config) -->
+    <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <Target Name="CopiarPlugin" AfterTargets="Build" Condition="'$(AmongUs)' != '' And Exists('$(AmongUs)\BepInEx\plugins')">
+    <Copy SourceFiles="$(OutputPath)VentVasco.dll" DestinationFolder="$(AmongUs)\BepInEx\plugins" />
+  </Target>
+
+</Project>
