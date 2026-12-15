@@ -124,8 +124,9 @@ internal static class LogDesconexao
             var nomes = new HashSet<string> { "HandleDisconnect", "OnDisconnected" };
             int count = 0;
 
-            foreach (var tipo in new[] { typeof(InnerNetClient), typeof(AmongUsClient) })
+            foreach (var tipo in new[] { AccessTools.TypeByName("InnerNet.InnerNetClient"), typeof(AmongUsClient) })
             {
+                if (tipo == null) continue;
                 foreach (var m in AccessTools.GetDeclaredMethods(tipo))
                 {
                     if (!nomes.Contains(m.Name) || m.IsAbstract) continue;
