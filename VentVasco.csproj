@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>VentVasco</AssemblyName>
     <RootNamespace>VentVasco</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <!-- Opcional: pasta do teu Among Us. Se existir BepInEx/plugins nela,
          a DLL e copiada pra la depois do build.
          Ex.: dotnet build -p:AmongUs="C:\Program Files (x86)\Steam\steamapps\common\Among Us" -->

@@ -9,13 +9,13 @@ Ideia do inscrito **Tutuzin**, feito na série "Claude faz mods dos inscritos".
 - Só o **host** precisa ter o mod pra matar. Quem entra no duto morre **1 segundo depois** (configurável),
   e a morte acontece **mesmo se rolar reunião** nesse meio tempo.
 - Não mata no lobby nem em quem já morreu.
-- **Seta**: quem morreu por duto vê uma seta na borda da tela apontando pro lugar onde
-  outras pessoas morreram no duto. Ninguém mais vê a seta. (Precisa do mod instalado em quem vai ver.)
 - Config (`BepInEx/config/ventvasco.cfg`, criado ao abrir o jogo):
   - `Ativado` = liga/desliga
   - `ImpostorTambem` = se `false`, o impostor usa duto de boa
+  - `MetodoMorte` = `Impostor` (padrão, mais seguro) ou `Proprio` (método antigo)
   - `AtrasoSegundos` = tempo entre entrar no duto e morrer (padrão 1.0)
-  - `MostrarSeta`, `SetaDaPropriaMorte`, `DuracaoSeta` (0 = até o fim da partida)
+  - `SairDoDutoAntes` = tira a pessoa do duto e só então mata (padrão `true`)
+  - `Assassino` = `Vitima` (padrão) ou `Impostor`: quem aparece como matador no pacote de morte
 
 ## Instalar
 
@@ -39,3 +39,7 @@ dotnet build -c Release -p:AmongUs="C:\caminho\do\Among Us"
 
 - Erro de compilação em algum nome do jogo (`Vent`, `PlayerControl`, `HudManager`...): manda o erro completo.
 - Não mata: olha o `BepInEx/LogOutput.log`.
+
+## Se você for kickado
+
+O mod escreve `DESCONEXAO ...` no `BepInEx/LogOutput.log` com o motivo, e `Matando ...` / `Agendado ...` em cada morte. Manda essas linhas.
